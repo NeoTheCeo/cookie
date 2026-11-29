@@ -1,0 +1,197 @@
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    margin-top: 0.5px;
+    overscroll-behavior: none;
+}
+
+@supports (height: 100dvh) {
+    html,
+    body {
+        height: 100dvh;
+    }
+}
+
+@media (orientation: landscape) {
+    html,
+    body {
+        width: 100vw;
+        height: 100vh;
+    }
+}
+
+@supports (height: 100dvh) {
+    @media (orientation: landscape) {
+        html,
+        body {
+            height: 100dvh;
+        }
+    }
+}
+
+body,
+body * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.game,
+.game_container {
+    display: block;
+    touch-action: none;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+}
+
+@media (orientation: landscape) {
+    .game,
+    .game_container {
+        width: 100vw;
+        height: calc(100vh - env(safe-area-inset-bottom, 0px));
+    }
+}
+
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.flipped {
+    transform: scaleY(-1);
+}
+
+/* ---- on-screen controls (touch devices only) ---- */
+
+.touch-controls {
+    display: none;
+}
+
+body.touch-enabled .touch-controls {
+    --btn: 54px;
+    --gap: 6px;
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 calc(14px + env(safe-area-inset-left, 0px))
+        calc(12px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-right, 0px));
+    pointer-events: none;
+}
+
+body.touch-enabled .touch-controls.hidden {
+    display: none;
+}
+
+.touch-pad {
+    display: grid;
+    grid-template-columns: repeat(3, var(--btn));
+    grid-template-rows: repeat(2, var(--btn));
+    gap: var(--gap);
+    grid-template-areas:
+        ". up ."
+        "left down right";
+    pointer-events: none;
+}
+
+.touch-btn {
+    width: var(--btn);
+    height: var(--btn);
+    padding: 0;
+    margin: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    touch-action: none;
+    transition: background 60ms linear, transform 60ms linear;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.touch-btn::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-bottom: 14px solid currentColor;
+}
+
+.touch-btn.pressed {
+    background: rgba(255, 255, 255, 0.38);
+    border-color: rgba(255, 255, 255, 0.7);
+    transform: scale(0.94);
+}
+
+.touch-up {
+    grid-area: up;
+}
+
+.touch-left {
+    grid-area: left;
+}
+
+.touch-down {
+    grid-area: down;
+}
+
+.touch-down::before {
+    border-bottom: 0;
+    border-top: 14px solid currentColor;
+}
+
+.touch-right {
+    grid-area: right;
+}
+
+.touch-left::before {
+    border-left: 0;
+    border-right: 14px solid currentColor;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+}
+
+.touch-right::before {
+    border-right: 0;
+    border-left: 14px solid currentColor;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+}
+
+.touch-action {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.touch-action::before {
+    content: "ACT";
+    border: 0;
+    width: auto;
+    height: auto;
+    font-size: 14px;
+    font-weight: bold;
+}

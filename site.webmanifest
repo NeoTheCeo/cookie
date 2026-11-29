@@ -1,0 +1,14 @@
+{
+    "name": "Cookie",
+    "short_name": "Cookie",
+    "description": "A ginger cat takes on Jaffar — an HTML5 reworking of Prince of Persia (MS-DOS)",
+    "icons": [{
+        "src": "assets/web/touch-icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+    }],
+    "display": "fullscreen",
+    "orientation": "landscape",
+    "background_color": "#000000",
+    "theme_color": "#000000"
+}
