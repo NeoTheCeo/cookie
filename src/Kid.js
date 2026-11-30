@@ -1118,7 +1118,8 @@ PrinceJS.Kid.prototype.keyU = function () {
     this.cursors.up.isDown ||
     this.pointerU() ||
     PrinceJS.Utils.gamepadUpPressed(this.game) ||
-    PrinceJS.Touch.pressed("up")
+    PrinceJS.Touch.pressed("up") ||
+    PrinceJS.Touch.pressed("jump")
   );
 };
 

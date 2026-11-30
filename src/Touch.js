@@ -14,7 +14,8 @@ PrinceJS.Touch = {
     down: false,
     left: false,
     right: false,
-    action: false
+    action: false,
+    jump: false
   },
 
   paused: false,
@@ -229,6 +230,7 @@ PrinceJS.Touch = {
     this.state.left = false;
     this.state.right = false;
     this.state.action = false;
+    this.state.jump = false;
     if (this.root) {
       let pressed = this.root.querySelectorAll(".pressed");
       for (let i = 0; i < pressed.length; i++) {
@@ -242,7 +244,14 @@ PrinceJS.Touch = {
   },
 
   anyDown: function () {
-    return this.state.up || this.state.down || this.state.left || this.state.right || this.state.action;
+    return (
+      this.state.up ||
+      this.state.down ||
+      this.state.left ||
+      this.state.right ||
+      this.state.action ||
+      this.state.jump
+    );
   },
 
   // true once per press, for "press any button" menus

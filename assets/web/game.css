@@ -1,3 +1,19 @@
+/* `svh` is the viewport height with the browser UI expanded, so the layout is
+   the size of the *smallest* visible area: nothing can end up under a phone's
+   address bar, and the page does not jump when that bar slides away. */
+:root {
+    --app-h: 100vh;
+    /* Cookie runs at 640x400 */
+    --game-w: 640;
+    --game-h: 400;
+}
+
+@supports (height: 100svh) {
+    :root {
+        --app-h: 100svh;
+    }
+}
+
 html,
 body {
     width: 100%;
@@ -5,32 +21,10 @@ body {
     margin: 0;
     padding: 0;
     background-color: black;
-    margin-top: 0.5px;
+    overflow: hidden;
     overscroll-behavior: none;
-}
-
-@supports (height: 100dvh) {
-    html,
-    body {
-        height: 100dvh;
-    }
-}
-
-@media (orientation: landscape) {
-    html,
-    body {
-        width: 100vw;
-        height: 100vh;
-    }
-}
-
-@supports (height: 100dvh) {
-    @media (orientation: landscape) {
-        html,
-        body {
-            height: 100dvh;
-        }
-    }
+    touch-action: none;
+    -webkit-text-size-adjust: 100%;
 }
 
 body,
@@ -41,27 +35,28 @@ body * {
     -webkit-tap-highlight-color: transparent;
 }
 
-.game,
-.game_container {
-    display: block;
-    touch-action: none;
-    margin: auto;
+.game {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    height: 100%;
+    height: var(--app-h);
+    touch-action: none;
 }
 
-@media (orientation: landscape) {
-    .game,
-    .game_container {
-        width: 100vw;
-        height: calc(100vh - env(safe-area-inset-bottom, 0px));
-    }
+/* The container is exactly the game's 16:10 box: the canvas is never stretched
+   and never letterboxed inside a bigger element, which also keeps Phaser's
+   pointer mapping (used by the tap/click controls) aligned with what is drawn. */
+.game_container {
+    width: min(100vw, calc(var(--app-h) * 1.6));
+    height: min(var(--app-h), calc(100vw / 1.6));
+    touch-action: none;
 }
 
 canvas {
+    display: block;
     width: 100% !important;
     height: 100% !important;
-    object-fit: contain;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
 }
@@ -77,8 +72,9 @@ canvas {
 }
 
 body.touch-enabled .touch-controls {
-    --btn: 54px;
+    --btn: clamp(46px, 13vw, 58px);
     --gap: 6px;
+    --action: clamp(62px, 17vw, 76px);
     display: flex;
     position: fixed;
     left: 0;
@@ -87,9 +83,22 @@ body.touch-enabled .touch-controls {
     z-index: 20;
     align-items: flex-end;
     justify-content: space-between;
-    padding: 0 calc(14px + env(safe-area-inset-left, 0px))
-        calc(12px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-right, 0px));
+    padding: 0 calc(14px + env(safe-area-inset-right, 0px))
+        calc(12px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
     pointer-events: none;
+}
+
+/* Landscape phones are short: shrink the controls with the viewport height so
+   the whole pad still fits, and sit them in the bottom corners over the side
+   margins the 16:10 picture leaves free. */
+@media (orientation: landscape) {
+    body.touch-enabled .touch-controls {
+        --btn: clamp(40px, 11svh, 54px);
+        --gap: 5px;
+        --action: clamp(50px, 13.5svh, 70px);
+        padding: 0 calc(12px + env(safe-area-inset-right, 0px))
+            calc(8px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+    }
 }
 
 body.touch-enabled .touch-controls.hidden {
@@ -178,22 +187,46 @@ body.touch-enabled .touch-controls.hidden {
     border-bottom: 9px solid transparent;
 }
 
-.touch-action {
-    width: 72px;
-    height: 72px;
+/* action cluster: ACT plus the dedicated jump button beside it */
+.touch-actions {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--gap) + 4px);
+    pointer-events: none;
+}
+
+.touch-action,
+.touch-jump {
+    width: var(--action, 72px);
+    height: var(--action, 72px);
     border-radius: 50%;
     font-size: 13px;
     letter-spacing: 1px;
     color: rgba(255, 255, 255, 0.9);
 }
 
-.touch-action::before {
-    content: "ACT";
+.touch-action::before,
+.touch-jump::before {
     border: 0;
     width: auto;
     height: auto;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.touch-action::before {
+    content: "ACT";
+}
+
+.touch-jump::before {
+    content: "JUMP";
+    font-size: 11px;
+}
+
+.touch-jump {
+    border-color: rgba(243, 208, 138, 0.5);
+    color: rgba(243, 208, 138, 0.95);
 }
 
 /* ---- pause + sound toggles ---- */
@@ -205,11 +238,23 @@ body.touch-enabled .touch-controls.hidden {
 body.touch-enabled .touch-system {
     display: flex;
     position: fixed;
-    top: calc(10px + env(safe-area-inset-top, 0px));
-    right: calc(12px + env(safe-area-inset-right, 0px));
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
     z-index: 21;
-    gap: 8px;
+    gap: 6px;
     pointer-events: none;
+}
+
+@media (orientation: landscape) {
+    body.touch-enabled .touch-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    body.touch-enabled .touch-icon svg {
+        width: 18px;
+        height: 18px;
+    }
 }
 
 .touch-icon {
