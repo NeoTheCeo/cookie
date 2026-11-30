@@ -78,7 +78,7 @@ PrinceJS.Boot.prototype = {
     this.world.scale.set(PrinceJS.SCALE_FACTOR);
     this.state.start("Preloader");
 
-    PrinceJS.Touch.init();
+    PrinceJS.Touch.init(this.game);
     PrinceJS.Utils.applyQuery();
     PrinceJS.Utils.applyScreenWidth();
   }

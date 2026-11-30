@@ -77,6 +77,29 @@
       </div>
       <button class="touch-btn touch-action" data-key="action" aria-label="Action"></button>
     </div>
+    <div class="touch-system" id="touchSystem">
+      <button class="touch-icon touch-pause" id="touchPause" type="button" aria-label="Pause game" aria-pressed="false">
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="7,3 21,12 7,21" />
+        </svg>
+      </button>
+      <button class="touch-icon touch-mute" id="touchMute" type="button" aria-label="Mute sound" aria-pressed="false">
+        <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z" />
+          <path class="icon-wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z" />
+          <path class="icon-cross" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <div class="pause-veil" id="pauseVeil"><span>PAUSED</span><small>tap to resume</small></div>
+    <div class="rotate-hint" id="rotateHint">Turn sideways for a bigger view</div>
     <script type="text/javascript">
       window.onload = () => {
         let game = new Phaser.Game(640, 400, Phaser.AUTO, "gameContainer", null, false, false);
